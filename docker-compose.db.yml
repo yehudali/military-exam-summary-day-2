@@ -11,5 +11,11 @@ services:
       - mysql_data:/var/lib/mysql
       - ./db/dump.sql:/docker-entrypoint-initdb.d/dump.sql
 
+
+  api:
+    container_name: api
+    ports:
+      - 8000:8000
+    build: /query_service
 volumes:
   mysql_data:
